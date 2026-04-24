@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <title>Plotly.js Dashboard</title>
+</head>
+
+
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-wrapper navbar-container">
+      <a href="#" class="brand-logo">Logo</a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container" style="margin-top: 5px;"></div>
+
+  <!-- <div class="container" style="margin-top: 10px;"> -->
+    <div class="row">
+      <div class="col s12 m1">
+        <div class="center-align" style="padding: 5px;">
+          <button class="btn waves-effect waves-light teal button-gap" onclick="updateChart(1)">Chart 1</button>
+          <button class="btn waves-effect waves-light teal button-gap" onclick="updateChart(2)">Chart 2</button>
+          <button class="btn waves-effect waves-light teal" onclick="updateChart(3)">Chart 3</button>
+        </div>
+      </div>
+
+      <div class="col s12 m11">
+        <div class="teal lighten-2 white-text center-align" style="padding: 5px;">
+          <h5>Chart Display</h5>
+          <div id="chart"></div>
+        </div>
+      </div>
+
+      
+    </div>
+  <!-- </div> -->
+
+  <!-- Plotly.js -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <!-- <script src="plotly.min.js" charset="utf-8"></script> -->
+
+
+  <script>
+    // Chart data and layout options
+    var chartData1 = [
+      {
+        x: ['A', 'B', 'C', 'D'],
+        y: [10, 20, 15, 12],
+        type: 'bar'
+      }
+    ];
+
+    var chartLayout1 = {
+      title: 'Bar Chart 1',
+      xaxis: {
+        title: 'X-axis'
+      },
+      yaxis: {
+        title: 'Y-axis'
+      }
+    };
+
+    var chartData2 = [
+      {
+        x: ['A', 'B', 'C', 'D'],
+        y: [5, 8, 10, 15],
+        type: 'scatter',
+        mode: 'lines'
+      }
+    ];
+
+    var chartLayout2 = {
+      title: 'Line Chart',
+      xaxis: {
+        title: 'X-axis'
+      },
+      yaxis: {
+        title: 'Y-axis'
+      }
+    };
+
+    var chartData3 = [
+      {
+        labels: ['A', 'B', 'C', 'D'],
+        values: [25, 30, 15, 10],
+        type: 'pie'
+      }
+    ];
+
+    var chartLayout3 = {
+      title: 'Pie Chart'
+    };
+
+    // Initialize the default chart
+    var defaultData = chartData1;
+    var defaultLayout = chartLayout1;
+    Plotly.newPlot('chart', defaultData, defaultLayout);
+
+    // Function to update the chart based on button click
+    function updateChart(chartIndex) {
+      switch (chartIndex) {
+        case 1:
+          Plotly.react('chart', chartData1, chartLayout1);
+          break;
+        case 2:
+          Plotly.react('chart', chartData2, chartLayout2);
+          break;
+        case 3:
+          Plotly.react('chart', chartData3, chartLayout3);
+          break;
+        default:
+          break;
+      }
+    }
+  </script>
+  <style>
+    .button-gap {
+      margin-bottom: 10px;
+    }
+  </style>
+
+</body>
+
+</html>
